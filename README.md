@@ -60,9 +60,24 @@ pnpm dev:api
 pnpm dev:web
 ```
 
-Open <http://localhost:4200>, log in with the admin printed by `pnpm seed`, and you'll see the Phase 0 dashboard listing every registered metamodel object type. Full runbook in [`docs/DEV.md`](docs/DEV.md).
+Open <http://localhost:4200>, log in with the admin printed by `pnpm seed`, and you'll see the Phase 0 dashboard listing every registered metamodel object type.
 
 > **Prereqs:** Node ≥ 18.18 (20.x recommended), pnpm 9.x (`npm i -g pnpm@9` on Node 18), Docker Desktop.
+
+---
+
+## 📚 Documentation
+
+| Guide | Audience | What's inside |
+|---|---|---|
+| 📖 [**Usage guide**](docs/USAGE.md) | Operators &amp; admins | Install, first run, daily ops, backups, upgrades, user management |
+| ⌨️ [**CLI reference**](docs/CLI.md) | Operators | Every `openiga` subcommand, flags, exit codes, examples |
+| ⚙️ [**Configuration**](docs/CONFIGURATION.md) | Operators | Every env var explained, KMS setup, per-environment recommendations |
+| 🔧 [**Developer runbook**](docs/DEV.md) | Contributors | Local setup, project layout, conventions, Phase 0 acceptance checklist |
+| 🚨 [**Troubleshooting**](docs/TROUBLESHOOTING.md) | Everyone | Common errors, diagnostic flow, Windows / Node / pnpm gotchas |
+| ❓ [**FAQ**](docs/FAQ.md) | Everyone | Why Kysely, why no Redis, can I run on K8s, who is this for |
+| 🔐 [**Security policy**](SECURITY.md) | Researchers | How to report a vulnerability, scope, crypto commitments |
+| 🤝 [**Contributing**](CONTRIBUTING.md) | Contributors | 30-min onboarding, design principles, what we need next |
 
 ---
 
