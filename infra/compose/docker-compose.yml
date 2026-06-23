@@ -1,0 +1,52 @@
+name: openiga-dev
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: openiga-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: openiga
+      POSTGRES_PASSWORD: openiga
+      POSTGRES_DB: openiga
+    ports:
+      - "5440:5432"   # host:5440 -> container:5432 (avoid conflict with a native PG service on 5432)
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./init/postgres-init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openiga -d openiga"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: openiga-mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Web UI
+
+  minio:
+    image: minio/minio:latest
+    container_name: openiga-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: openiga
+      MINIO_ROOT_PASSWORD: openiga-secret
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # Console
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg-data:
+  minio-data:

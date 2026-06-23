@@ -1,0 +1,25 @@
+{
+  "name": "@openiga/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.js",
+  "bin": {
+    "openiga": "dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@openiga/auth": "workspace:*",
+    "@openiga/db": "workspace:*",
+    "commander": "^12.0.0",
+    "kysely": "^0.27.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.2",
+    "typescript": "^5.4.5"
+  }
+}

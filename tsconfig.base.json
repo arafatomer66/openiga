@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": false,
+    "useDefineForClassFields": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "baseUrl": ".",
+    "paths": {
+      "@openiga/domain": ["libs/domain/src/index.ts"],
+      "@openiga/metamodel": ["libs/metamodel/src/index.ts"],
+      "@openiga/db": ["libs/db/src/index.ts"],
+      "@openiga/auth": ["libs/auth/src/index.ts"],
+      "@openiga/dbq": ["libs/dbq/src/index.ts"],
+      "@openiga/jobq": ["libs/jobq/src/index.ts"],
+      "@openiga/connectors-sdk": ["libs/connectors-sdk/src/index.ts"],
+      "@openiga/scripting": ["libs/scripting/src/index.ts"],
+      "@openiga/audit": ["libs/audit/src/index.ts"],
+      "@openiga/workflow": ["libs/workflow/src/index.ts"],
+      "@openiga/reports": ["libs/reports/src/index.ts"],
+      "@openiga/transporter": ["libs/transporter/src/index.ts"],
+      "@openiga/i18n": ["libs/i18n/src/index.ts"],
+      "@openiga/ui-kit": ["libs/ui-kit/src/index.ts"],
+      "@openiga/api-contracts": ["libs/api-contracts/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "dist", "tmp"]
+}

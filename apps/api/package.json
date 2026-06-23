@@ -1,0 +1,36 @@
+{
+  "name": "@openiga/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@openiga/api-contracts": "workspace:*",
+    "@openiga/auth": "workspace:*",
+    "@openiga/db": "workspace:*",
+    "@openiga/metamodel": "workspace:*",
+    "@nestjs/common": "^10.3.7",
+    "@nestjs/core": "^10.3.7",
+    "@nestjs/platform-fastify": "^10.3.7",
+    "@nestjs/config": "^3.2.2",
+    "@nestjs/swagger": "^7.3.1",
+    "@fastify/cookie": "^9.3.1",
+    "@fastify/helmet": "^11.1.1",
+    "fastify": "^4.27.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^10.3.2",
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.2",
+    "typescript": "^5.4.5"
+  }
+}

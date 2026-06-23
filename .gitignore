@@ -1,0 +1,26 @@
+node_modules/
+dist/
+build/
+.angular/
+.nx/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+
+.env
+.env.local
+.env.*.local
+
+.vscode/
+.idea/
+*.swp
+
+tmp/
+*.tsbuildinfo
+
+# OS
+desktop.ini
+
+# Local PG data
+infra/compose/.data/
